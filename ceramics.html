@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ceramics — Jasmine Noory</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Click-to-enlarge gallery polish */
+        .piece img {
+            cursor: zoom-in;
+            transition: transform 0.2s ease;
+        }
+        .piece img:hover {
+            transform: scale(1.02);
+        }
+        dialog#lightbox {
+            border: none;
+            border-radius: 6px;
+            padding: 12px;
+            background: var(--bg);
+            max-width: 90vw;
+            max-height: 90vh;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+        }
+        dialog#lightbox::backdrop {
+            background: rgba(0, 0, 0, 0.75);
+        }
+        dialog#lightbox img {
+            max-width: 85vw;
+            max-height: 78vh;
+            display: block;
+            margin: 0 auto;
+            border-radius: 4px;
+        }
+        .lightbox-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 10px;
+            font-size: 0.9em;
+            color: var(--muted);
+        }
+        .lightbox-close {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            color: var(--text);
+            padding: 4px 10px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="math.html">Math</a>
+        <a href="ceramics.html" class="current">Ceramics</a>
+    </nav>
+
+    <section id="residency">
+        <h2>Current Residency: Mudluk Pottery</h2>
+        <p>
+            I am currently an artist-in-residence at <a href="https://www.mudluk.com/">Mudluk Pottery</a> in Minneapolis, developing a new body of ceramic work. Alongside this residency, I make wheel-thrown functional wares and give workshops at Dame Errant Clay Studio.
+        </p>
+        <!-- Add photos of your Mudluk residency work here as you finish and photograph pieces -->
+    </section>
+
+    <section id="gallery">
+        <h2>Functional Wares &amp; Markets</h2>
+       <div class="gallery">
+    <div class="piece">
+        <img src="20211221_105718.jpg" alt="Five glossy red glazed ceramic pomegranates arranged on a speckled stoneware platter">
+        <div class="piece-caption">
+            <span class="piece-title">Pomegranate Group &amp; Platter</span>
+            <span class="piece-details">Glazed stoneware</span>
+        </div>
+    </div>
+
+    <div class="piece">
+        <img src="20211221_110803.jpg" alt="Circular stoneware platter with a contrasting spiral glaze pattern">
+        <div class="piece-caption">
+            <span class="piece-title">Spiral Platter</span>
+            <span class="piece-details">Wheel-thrown stoneware</span>
+        </div>
+    </div>
+
+    <div class="piece">
+        <img src="20230209_192945.jpg" alt="Small wide-mouthed vessel with raw buff clay rim and crackled lavender and white drip glaze">
+        <div class="piece-caption">
+            <span class="piece-title">Crackle-Glazed Vessel</span>
+            <span class="piece-details">Stoneware, layered glazes</span>
+        </div>
+    </div>
+
+    <div class="piece">
+        <img src="PurpleTanMug.jpeg" alt="Ribbed wheel-thrown mug dipped in overlapping matte dusty blue and speckled cream glazes, rendering a green band of glaze overlap.">
+        <div class="piece-caption">
+            <span class="piece-title">Three-Tone Ribbed Mug</span>
+            <span class="piece-details">Wheel-thrown stoneware</span>
+        </div>
+    </div>
+
+    <div class="piece">
+        <img src="20231206_122432.jpg" alt="Set of four dimpled tumblers dipped in speckled tan and matte white glazes on a wood studio table">
+        <div class="piece-caption">
+            <span class="piece-title">Dimpled Tumbler Set</span>
+            <span class="piece-details">Wheel-thrown stoneware</span>
+        </div>
+    </div>
+
+    <div class="piece">
+        <img src="20211217_163849.jpg" alt="Jasmine Noory lighting a gas kiln burner with a handheld torch">
+        <div class="piece-caption">
+            <span class="piece-title">Kiln Firing</span>
+            <span class="piece-details">Gas reduction firing process</span>
+        </div>
+    </div>
+</div>
+    </section>
+
+    <dialog id="lightbox">
+        <img id="lightbox-img" src="" alt="">
+        <div class="lightbox-bar">
+            <span id="lightbox-caption"></span>
+            <button class="lightbox-close" onclick="document.getElementById('lightbox').close()">Close</button>
+        </div>
+    </dialog>
+
+    <footer>
+        &copy; 2026 Jasmine Noory
+    </footer>
+
+    <script>
+        const dialog = document.getElementById('lightbox');
+        const lbImg = document.getElementById('lightbox-img');
+        const lbCap = document.getElementById('lightbox-caption');
+
+        document.querySelectorAll('.piece img').forEach(img => {
+            img.addEventListener('click', () => {
+                lbImg.src = img.src;
+                lbImg.alt = img.alt;
+                const title = img.closest('.piece').querySelector('.piece-title').textContent;
+                lbCap.textContent = title;
+                dialog.showModal();
+            });
+        });
+
+        dialog.addEventListener('click', (e) => {
+            if (e.target === dialog) dialog.close();
+        });
+    </script>
+</body>
+</html>
