@@ -146,3 +146,73 @@ footer {
     padding-top: 20px;
     border-top: 1px solid var(--border);
 }
+
+/* Contact Button & Modal */
+.contact-btn {
+    background-color: var(--accent);
+    color: #fff;
+    border: none;
+    padding: 10px 22px;
+    font-size: 1em;
+    font-weight: 600;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.contact-btn:hover {
+    opacity: 0.9;
+}
+
+dialog#contact-modal {
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 24px;
+    background: var(--bg);
+    color: var(--text);
+    width: 90%;
+    max-width: 420px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.2);
+}
+
+dialog#contact-modal::backdrop {
+    background: rgba(0, 0, 0, 0.6);
+}
+
+.contact-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.contact-header h3 {
+    margin: 0;
+}
+
+.close-btn {
+    background: none;
+    border: none;
+    font-size: 1.5em;
+    color: var(--muted);
+    cursor: pointer;
+    line-height: 1;
+}
+
+.contact-form label {
+    display: block;
+    font-size: 0.9em;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    margin-top: 4px;
+    padding: 8px 10px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    font-family: inherit;
+    font-size: 0.95em;
+    background: #fff;
+}
