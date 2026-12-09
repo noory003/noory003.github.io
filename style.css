@@ -222,7 +222,7 @@ dialog#contact-modal::backdrop {
     display: flex;
     align-items: center;
     justify-content: flex-start; /* Keeps photo and text grouped together on the left */
-    gap: 20px;                   /* Adjust this number (e.g., 16px or 24px) to fine-tune spacing */
+    gap: 35px;                   /* Adjust this number (e.g., 16px or 24px) to fine-tune spacing */
     margin-bottom: 32px;
 }
 
