@@ -217,12 +217,12 @@ dialog#contact-modal::backdrop {
     background: #fff;
 }
 
-/* Profile Header with Side Portrait */
+/* Profile Header with Left Portrait */
 .profile-header {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 16px;
+    justify-content: flex-start; /* Keeps photo and text grouped together on the left */
+    gap: 20px;                   /* Adjust this number (e.g., 16px or 24px) to fine-tune spacing */
     margin-bottom: 32px;
 }
 
@@ -235,20 +235,20 @@ dialog#contact-modal::backdrop {
 }
 
 .profile-photo {
-    width: 50px;
-    height: 50px;
-    object-fit: cover;       /* Prevents stretching if photo isn't a perfect square */
-    border-radius: 50%;      /* Makes it a clean circle; change to 6px for rounded corners */
+    width: 130px;
+    height: 130px;
+    object-fit: cover;
+    border-radius: 50%;
     border: 1px solid var(--border);
     flex-shrink: 0;
 }
 
-/* Stack cleanly on small phone screens */
+/* Stack cleanly on small phone screens (photo stays on top) */
 @media (max-width: 540px) {
     .profile-header {
-        flex-direction: column-reverse;
+        flex-direction: column;
         align-items: flex-start;
-        gap: 16px;
+        gap: 14px;
     }
 
     .profile-photo {
