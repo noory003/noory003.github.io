@@ -222,7 +222,7 @@ dialog#contact-modal::backdrop {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 24px;
+    gap: 16px;
     margin-bottom: 32px;
 }
 
@@ -235,8 +235,8 @@ dialog#contact-modal::backdrop {
 }
 
 .profile-photo {
-    width: 30px;
-    height: 30px;
+    width: 50px;
+    height: 50px;
     object-fit: cover;       /* Prevents stretching if photo isn't a perfect square */
     border-radius: 50%;      /* Makes it a clean circle; change to 6px for rounded corners */
     border: 1px solid var(--border);
